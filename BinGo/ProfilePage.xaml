@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BinGo.ProfilePage"
+             Title="My Profile">
+
+    <Grid>
+        <!-- 背景图（铺满全屏，半透明可调） -->
+        <Image Source="bg_profile.jpg" Aspect="AspectFill" Opacity="0.6" />
+
+            <ScrollView BackgroundColor="Transparent">
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- User Info (mocked from local storage) -->
+            <Border StrokeShape="RoundRectangle 12"
+                    BackgroundColor="#E8F5E9"
+                    Stroke="Transparent"
+                    Padding="20"  Margin="0,20">
+                    <HorizontalStackLayout Spacing="16">
+                    <Label Text="👤" FontSize="48" VerticalOptions="Center"/>
+                    <VerticalStackLayout VerticalOptions="Center">
+                        <Label Text="Clove" FontSize="22" FontAttributes="Bold"/>
+                        <Label Text="Student ID: 225033xx" FontSize="14" TextColor="Gray"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- Points Balance --> 
+            <Border StrokeShape="RoundRectangle 12"
+                    BackgroundColor="#FFF8E1"
+                    Stroke="Transparent"
+                    Padding="16">
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">                                      
+                    <Label Text="⭐" FontSize="24" VerticalOptions="Center"/>
+                    <Label Text="Current Points: 1250" FontSize="20" FontAttributes="Bold" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- Data Storage Status -->
+            <Border StrokeShape="RoundRectangle 8"
+                    BackgroundColor="White"
+                    Stroke="#E0E0E0"
+                    Padding="12">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Data Storage Status" FontSize="14" FontAttributes="Bold" TextColor="#555"/>
+                    <HorizontalStackLayout Spacing="6">
+                        <Label Text="📱 Local DB: Synced" FontSize="13" TextColor="#2E7D32"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="6">
+                        <Label Text="☁️ Cloud Sync: Last sync 10 min ago" FontSize="13" TextColor="#1976D2"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Redemption History -->
+            <Label Text="Redemption History" FontSize="18" FontAttributes="Bold" Margin="0,8,0,0"/>
+
+            <Border StrokeShape="RoundRectangle 8" Stroke="#BDBDBD" BackgroundColor="White" Padding="12">
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                    <Label Text="📦 Succulent Plant" FontSize="16" FontAttributes="Bold"/>
+                    <Label Grid.Row="1" Text="Redeemed: 2026-05-02 | -1000 pts" TextColor="Gray" FontSize="13"/>
+                    <Label Grid.Column="1" Grid.RowSpan="2" Text="✅ Collected" TextColor="#2E7D32" VerticalOptions="Center" FontSize="14"/>
+                </Grid>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 8" Stroke="#BDBDBD" BackgroundColor="White" Padding="12">
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                    <Label Text="📦 Notebook Set" FontSize="16" FontAttributes="Bold"/>
+                    <Label Grid.Row="1" Text="Redeemed: 2026-04-20 | -2000 pts" TextColor="Gray" FontSize="13"/>
+                    <Label Grid.Column="1" Grid.RowSpan="2" Text="⏳ Processing" TextColor="#FF9800" VerticalOptions="Center" FontSize="14"/>
+                </Grid>
+            </Border>
+
+            <!-- About Team -->
+            <Button Text="👥 About Our Team"
+                    BackgroundColor="#607D8B"
+                    TextColor="White"
+                    CornerRadius="8"
+                    HeightRequest="46"
+                    Clicked="OnAboutClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+    </Grid>
+</ContentPage>

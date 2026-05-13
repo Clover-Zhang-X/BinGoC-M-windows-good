@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BinGo.LeaderboardPage"
+             Title="Leaderboard"
+             BackgroundColor="#E8F5E9">
+    <Grid>
+        <!-- 背景图（铺满全屏，半透明可调） -->
+        <Image Source="bg_leaderboard.jpg" Aspect="AspectFill" Opacity="0.6" />
+
+        <VerticalStackLayout Padding="20" Spacing="15" Margin="0,120,0,0">
+
+            <Label Text="🏆 Leaderboard" FontSize="25" FontAttributes="Bold"
+               HorizontalOptions="Center" TextColor="#2E7D32" />
+
+            <HorizontalStackLayout Spacing="25" HorizontalOptions="Center">
+                <Button Text="School" BackgroundColor="#4CAF50" TextColor="White" 
+        CornerRadius="15" FontSize="14" 
+        Clicked="OnSchoolButtonClicked" />
+                <Button Text="Class" BackgroundColor="#4CAF50" TextColor="White" 
+        CornerRadius="15" FontSize="14" 
+        Clicked="OnClassButtonClicked" />
+                <Button Text="Dorm" BackgroundColor="#4CAF50" TextColor="White" 
+        CornerRadius="15" FontSize="14" 
+        Clicked="OnDormButtonClicked" />
+            </HorizontalStackLayout>
+            
+            <Frame CornerRadius="15" BackgroundColor="White" Padding="10" HasShadow="True" Margin="0,2,0,-1">
+                <ListView x:Name="LeaderboardListView" 
+              SelectionMode="None" 
+              HasUnevenRows="True"
+              SeparatorVisibility="None">
+
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <ViewCell>
+                                <VerticalStackLayout Padding="10, 5" Spacing="5">
+                                    <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                                        <Label x:Name="RankLabel" Text="{Binding RankString}" FontSize="16" TextColor="#757575" VerticalOptions="Center"/>
+
+                                        <Label x:Name="NameLabel" Text="{Binding Name}" FontSize="18" FontAttributes="Bold" TextColor="#333333" VerticalOptions="Center"/>
+
+                                        <Label x:Name="ScoreLabel" Text="{Binding ScoreDisplay}" FontSize="16" TextColor="#757575" VerticalOptions="Center" HorizontalOptions="EndAndExpand"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </ViewCell>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Frame>
+
+            <Frame CornerRadius="10" BackgroundColor="#F1F8E9" Padding="15" HasShadow="False">
+                <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Label Text="Your Rank:" FontSize="16" TextColor="#616161" />
+                    <Label x:Name="MyRankLabel" Text="28th" FontSize="16" FontAttributes="Bold" TextColor="#2E7D32" />
+                    <Label Text="|" FontSize="16" TextColor="#BDBDBD" />
+                    <Label x:Name="MyPointsLabel" Text="780 pts" FontSize="16" FontAttributes="Bold" TextColor="#F9A825" />
+                </HorizontalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

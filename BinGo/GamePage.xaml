@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BinGo.GamePage"
+             Title="Game">
+    <Grid>
+        <!-- 背景图 -->
+        <Image Source="bg_game.jpg" Aspect="AspectFill" Opacity="0.6" />
+
+        <VerticalStackLayout Padding="20" Spacing="15" Margin="0,80,0,0">
+
+            <!-- 得分和关卡 -->
+            <HorizontalStackLayout Spacing="30" HorizontalOptions="Center">
+                <Label Text="Score: 0" FontSize="20" FontAttributes="Bold" TextColor="#33691E" />
+                <Label Text="Level: 1" FontSize="20" FontAttributes="Bold" TextColor="#33691E" />
+            </HorizontalStackLayout>
+
+            <!-- 当前垃圾物品卡片 -->
+            <Border StrokeShape="RoundRectangle 15" BackgroundColor="Transparent" 
+             Stroke="Transparent" Padding="30" Margin="0,49,0,0">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="4,6" Radius="8" Opacity="0.5" />
+                </Border.Shadow>
+                <VerticalStackLayout HorizontalOptions="Center" Spacing="5">
+                    <Label Text="📰" FontSize="60" HorizontalOptions="Center" />
+                    <Label Text="Newspaper" FontSize="22" FontAttributes="Bold" 
+       TextColor="#1B5E20" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Choose the correct bin:"
+                   FontSize="14" HorizontalOptions="Center" TextColor="#757575" Margin="0,20,0,0"/>
+
+            <!-- 四个垃圾桶按钮 2x2 网格 -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto"
+                  ColumnSpacing="10" RowSpacing="10" Margin="0,20,0,0">
+                <Button Grid.Row="0" Grid.Column="0"
+                        Text="♻️ Recyclable"
+                        BackgroundColor="#4CAF50" TextColor="White"
+                        HeightRequest="70" CornerRadius="10" />
+                <Button Grid.Row="0" Grid.Column="1"
+                        Text="🍚 Food Waste"
+                        BackgroundColor="#8BC34A" TextColor="White"
+                        HeightRequest="70" CornerRadius="10" />
+                <Button Grid.Row="1" Grid.Column="0"
+                        Text="⚠️ Hazardous"
+                        BackgroundColor="#FF5722" TextColor="White"
+                        HeightRequest="70" CornerRadius="10" />
+                <Button Grid.Row="1" Grid.Column="1"
+                        Text="🗑️ Residual"
+                        BackgroundColor="#9E9E9E" TextColor="White"
+                        HeightRequest="70" CornerRadius="10" />
+            </Grid>
+
+            <!-- 反馈文字 -->
+            <Label x:Name="CorrectLabel" Text="Correct! +10 points"
+                   FontSize="18" TextColor="#2E7D32" FontAttributes="Bold"
+                   HorizontalOptions="Center" IsVisible="False" />
+
+            <!-- 跳转到回收点地图打卡 -->
+            <Button Text="🗺️ View Check-in Map"
+                    BackgroundColor="Transparent"
+                    TextColor="black"
+                    BorderWidth="1"
+                    CornerRadius="8"
+                    HeightRequest="50"
+                    HorizontalOptions="Center"
+                    Margin="0,20,0,0"
+                    Clicked="OnGoToMapClicked"/>
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

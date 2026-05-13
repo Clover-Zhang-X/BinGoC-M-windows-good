@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BinGo.CameraPage"
+             Title="Waste Check-in">
+
+    <Grid>
+        <!-- 背景图（铺满全屏，半透明可调） -->
+        <Image Source="bg_camera.jpg" Aspect="AspectFill" Opacity="0.6" />
+
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <!-- Bin Location + GPS Verification -->
+                <Border StrokeShape="RoundRectangle 8"
+                    BackgroundColor="#E3F2FD"
+                    Stroke="Transparent"
+                    Padding="14">
+                    <VerticalStackLayout Spacing="4">
+                        <Label x:Name="lblRecyclePoint" 
+                           Text="📍 Bin Location"
+                           FontSize="18" FontAttributes="Bold"/>
+                        <Label Text="Location Verified ✅" 
+                           FontSize="14" TextColor="#2E7D32"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Camera Preview (显示拍照结果) -->
+                <Border StrokeShape="RoundRectangle 12"
+                    HeightRequest="280"
+                    Stroke="#BDBDBD"
+                    BackgroundColor="#F5F5F5"
+                    Padding="0">
+                    <Grid>
+                        <!-- 用来显示拍到的照片 -->
+                        <Image x:Name="cameraPreview"
+                               Aspect="AspectFill"
+                               IsVisible="False"/>
+
+                        <!-- 默认占位背景和文字（没有照片时显示） -->
+                        <BoxView x:Name="placeholderBox"
+                                 Color="#E0E0E0" 
+                                 CornerRadius="12"/>
+                        <Label x:Name="placeholderLabel"
+                               Text="📷 Camera Preview"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               FontSize="22"
+                               TextColor="#757575"/>
+                    </Grid>
+                </Border>
+
+                <Button Text="📸 Take Photo" 
+                    BackgroundColor="#1976D2"
+                    TextColor="White"
+                    FontSize="16"
+                    CornerRadius="8"
+                    HeightRequest="48"
+                    Clicked="OnTakePhotoClicked"/>
+
+                <Border StrokeShape="RoundRectangle 8"
+                    BackgroundColor="#FFF8E1"
+                    Padding="12"
+                    Stroke="Transparent">
+                    <Label Text="Tip: Take a photo after sorting waste correctly. Approved photos earn +50 bonus points."
+                       FontSize="13" TextColor="#F57F17"/>
+                </Border>
+
+                <Button Text="✅ Submit Check-in" 
+                    BackgroundColor="#4CAF50"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    HeightRequest="50"
+                    Clicked="OnSubmitClicked"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

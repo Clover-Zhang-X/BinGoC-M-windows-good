@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BinGo.RewardPage"
+             Title="Rewards"
+             BackgroundColor="#E8F5E9">
+    <Grid>
+        <!-- 背景图（铺满全屏，半透明可调） -->
+        <Image Source="bg_reward.jpg" Aspect="AspectFill" Opacity="0.6" />
+        <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15" >
+
+                <Label Text="My Points" FontSize="14" HorizontalOptions="Center"
+       TextColor="#757575" Margin="0,12,0,-9" />
+
+                <Label Text="1200" FontSize="30" FontAttributes="Bold"
+       HorizontalOptions="Center" TextColor="#F9A825" Margin="0,-8,0,-8" x:Name="MyPointsLabel" />
+
+                <Label Text="Available Rewards" FontSize="18"
+       HorizontalOptions="Center" TextColor="#2E7D32" Margin="0,-8,0,0" />
+
+                <!-- 商品 1 -->
+                <Frame CornerRadius="12" BackgroundColor="White" Padding="15" HasShadow="True" Margin="0,140,0,0">
+                <Grid ColumnDefinitions="60,*,Auto" ColumnSpacing="15">
+                    <Label Grid.Column="0" Text="🌱" FontSize="40" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                        <Label Text="Succulent Plant" FontSize="16" FontAttributes="Bold" />
+                        <Label Text="1000 points" FontSize="12" TextColor="#9E9E9E" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="2" 
+                            x:Name="RedeemBtn1"
+                            Text="Redeem"
+                            Clicked="OnRedeemClicked"
+                            BackgroundColor="#F9A825" TextColor="White"
+                            CornerRadius="15" FontSize="14"
+                            VerticalOptions="Center" />
+                </Grid>
+            </Frame>
+
+            <!-- 商品 2 -->
+            <Frame CornerRadius="12" BackgroundColor="White" Padding="15" HasShadow="True">
+                <Grid ColumnDefinitions="60,*,Auto" ColumnSpacing="15">
+                    <Label Grid.Column="0" Text="📓" FontSize="40" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                        <Label Text="Notebook Set" FontSize="16" FontAttributes="Bold" />
+                        <Label Text="2000 points" FontSize="12" TextColor="#9E9E9E" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="2" 
+                            x:Name="RedeemBtn2"
+                            Text="Redeem"
+                            Clicked="OnRedeemClicked"
+                            BackgroundColor="#F9A825" TextColor="White"
+                            CornerRadius="15" FontSize="14"
+                            VerticalOptions="Center" />
+                </Grid>
+            </Frame>
+
+            <!-- 商品 3 -->
+            <Frame CornerRadius="12" BackgroundColor="White" Padding="15" HasShadow="True">
+                <Grid ColumnDefinitions="60,*,Auto" ColumnSpacing="15">
+                    <Label Grid.Column="0" Text="👜" FontSize="40" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                        <Label Text="Eco Tote Bag" FontSize="16" FontAttributes="Bold" />
+                        <Label Text="3000 points" FontSize="12" TextColor="#9E9E9E" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="2"
+                            x:Name="RedeemBtn3"
+                            Text="Redeem"
+                            Clicked="OnRedeemClicked"
+                            BackgroundColor="#F9A825" TextColor="White"
+                            CornerRadius="15" FontSize="14"
+                            VerticalOptions="Center" />
+                </Grid>
+            </Frame>
+
+            <!-- 商品 4 -->
+            <Frame CornerRadius="12" BackgroundColor="White" Padding="15" HasShadow="True">
+                <Grid ColumnDefinitions="60,*,Auto" ColumnSpacing="15">
+                    <Label Grid.Column="0" Text="🏃" FontSize="40" VerticalOptions="Center" />
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                        <Label Text="PE Pass" FontSize="16" FontAttributes="Bold" />
+                        <Label Text="4000 points" FontSize="12" TextColor="#9E9E9E" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="2"
+                            x:Name="RedeemBtn4"
+                            Text="Redeem"
+                            Clicked="OnRedeemClicked"
+                            BackgroundColor="#F9A825" TextColor="White"
+                            CornerRadius="15" FontSize="14"
+                            VerticalOptions="Center" />
+                </Grid>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+    </Grid>
+</ContentPage>

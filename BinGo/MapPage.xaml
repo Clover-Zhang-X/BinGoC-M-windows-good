@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BinGo.MapPage"
+             Title="Nearby Recycling Bins">
+
+    <Grid>
+        <Image Source="bg_map.jpg" Aspect="AspectFill" Opacity="0.6" />
+
+        <Grid RowDefinitions="Auto,*,Auto" Padding="16" Margin="0,10">
+
+            <VerticalStackLayout Grid.Row="0" Spacing="4">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Current Location" FontSize="14" TextColor="Gray"/>
+                    <Button x:Name="btnRefreshLocation"
+                            Text="🔄"
+                            BackgroundColor="Transparent"
+                            TextColor="#1976D2"
+                            FontSize="16"
+                            WidthRequest="40"
+                            HeightRequest="30"
+                            Grid.Column="1"
+                            HorizontalOptions="End"
+                            Clicked="OnRefreshLocationClicked"/>
+                </Grid>
+                <Label x:Name="lblLocation" 
+                       Text="📍 Near Library, XKU Main Campus" 
+                       FontSize="18" FontAttributes="Bold" 
+                       TextColor="#2E7D32"/>
+                <Label x:Name="lblCoordinates" 
+                       Text="📍 Getting location..."
+                       FontSize="12" 
+                       TextColor="Gray"
+                       IsVisible="False"/>
+                <Label x:Name="lblGpsStatus" 
+                       Text="🟡 Locating..."
+                       FontSize="11" 
+                       TextColor="#FF9800"
+                       IsVisible="True"/>
+                <BoxView HeightRequest="1" Color="LightGray" Margin="0,8"/>
+            </VerticalStackLayout>
+
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Spacing="12">
+
+                    <!-- Map Placeholder - 透明按钮替代手势 -->
+                    <Border StrokeShape="RoundRectangle 12"
+                            HeightRequest="200"
+                            BackgroundColor="#C8E6C9"
+                            Stroke="Transparent">
+                        <Grid>
+                            <BoxView Color="#A5D6A7" CornerRadius="12"/>
+                            <StackLayout>
+                                <Label Text="🗺️ Campus Recycling Points"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"
+                                       FontSize="24"
+                                       TextColor="#1B5E20"/>
+                                <Label Text="Tap to open map"
+                                       HorizontalOptions="Center"
+                                       FontSize="12"
+                                       TextColor="#2E7D32"
+                                       Margin="0,40,0,0"/>
+                            </StackLayout>
+                            <!-- 透明按钮覆盖整个区域 -->
+                            <Button BackgroundColor="Transparent"
+                                    Text=""
+                                    Clicked="OnMiniMapTapped"/>
+                        </Grid>
+                    </Border>
+
+                    <Label Text="Nearby Recycling Points:" FontSize="16" FontAttributes="Bold"/>
+
+                    <!-- Bin 1 -->
+                    <Border StrokeShape="RoundRectangle 8"
+                            Stroke="#4CAF50"
+                            Padding="16">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                            <Label Text="🟢 Recyclable Waste" FontSize="16" FontAttributes="Bold"/>
+                            <Label Grid.Row="1" Text="East of Library · ~120m" TextColor="Gray" Margin="0,4"/>
+                            <Label Grid.Row="2" Text="Open until 22:00" TextColor="Gray" FontSize="12"/>
+                            <Button Grid.Column="1" Grid.RowSpan="3"
+                                    Text="📷 Check-in"
+                                    BackgroundColor="#4CAF50"
+                                    TextColor="White"
+                                    CornerRadius="6"
+                                    HeightRequest="42"
+                                    WidthRequest="104"
+                                    VerticalOptions="Center"
+                                    Clicked="OnCameraClicked"
+                                    CommandParameter="Recyclable Waste - East of Library"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Bin 2 -->
+                    <Border StrokeShape="RoundRectangle 8"
+                            Stroke="#F44336"
+                            Padding="16">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                            <Label Text="🔴 Hazardous Waste" FontSize="16" FontAttributes="Bold"/>
+                            <Label Grid.Row="1" Text="North of Lab Building · ~200m" TextColor="Gray" Margin="0,4"/>
+                            <Button Grid.Column="1" Grid.RowSpan="2"
+                                    Text="📷 Check-in"
+                                    BackgroundColor="#F44336"
+                                    TextColor="White"
+                                    CornerRadius="6"
+                                    HeightRequest="42"
+                                    WidthRequest="104"
+                                    VerticalOptions="Center"
+                                    Clicked="OnCameraClicked"
+                                    CommandParameter="Hazardous Waste - North of Lab Building"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Bin 3 -->
+                    <Border StrokeShape="RoundRectangle 8"
+                            Stroke="#FF9800"
+                            Padding="16">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                            <Label Text="🟡 Food Waste" FontSize="16" FontAttributes="Bold"/>
+                            <Label Grid.Row="1" Text="Behind Canteen · ~80m" TextColor="Gray" Margin="0,4"/>
+                            <Button Grid.Column="1" Grid.RowSpan="2"
+                                    Text="📷 Check-in"
+                                    BackgroundColor="#FF9800"
+                                    TextColor="White"
+                                    CornerRadius="6"
+                                    HeightRequest="42"
+                                    WidthRequest="104"
+                                    VerticalOptions="Center"
+                                    Clicked="OnCameraClicked"
+                                    CommandParameter="Food Waste - Behind Canteen"/>
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <Border Grid.Row="2" Margin="0,8,0,0" 
+                    Padding="12"
+                    StrokeShape="RoundRectangle 8"
+                    BackgroundColor="#F5F5F5"
+                    Stroke="Transparent">
+                <Label Text="🎯 Check-in requires being within 50m of bin (GPS verified)"
+                       FontSize="13"
+                       HorizontalTextAlignment="Center"/>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="BinGo.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:BinGo"
+    Shell.FlyoutBehavior="Disabled"
+    Title="BinGo">
+
+    <TabBar>
+        <ShellContent Title="Home"        ContentTemplate="{DataTemplate local:HomePage}" />
+        <ShellContent Title="Game"
+                      Route="game"
+                      Icon="game_icon.png"
+                      ContentTemplate="{DataTemplate local:GamePage}" />
+        <ShellContent Title="Rewards"     ContentTemplate="{DataTemplate local:RewardPage}" />
+        <ShellContent Title="Leaderboard" ContentTemplate="{DataTemplate local:LeaderboardPage}" />
+        <ShellContent Title="Profile"
+                      Route="profile"
+                      ContentTemplate="{DataTemplate local:ProfilePage}" />
+    </TabBar>
+</Shell>                                     
